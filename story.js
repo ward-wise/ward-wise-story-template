@@ -19,7 +19,8 @@
   var DEFAULT_WARD = "12";
 
   // Same origin when the page is served by serve.py or, once graduated, by www.wardwise.org
-  // (CloudFront routes /api/* there). Anywhere else, call the API host directly.
+  // (CloudFront routes /api/* there). Anywhere else, such as github.io, call the API host
+  // directly: it accepts calls from any site.
   var SAME_ORIGIN = /(^|\.)wardwise\.org$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   var API_BASE = SAME_ORIGIN ? "" : "https://penlight.wardwise.org";
 
@@ -128,10 +129,8 @@
       if (err.code === "api_key_required" || err.code === "api_key_invalid") {
         msg = "The API didn't accept that key (" + err.code + ").";
       } else if (err instanceof TypeError) {
-        // fetch() throws TypeError on network and CORS failures; the API doesn't send CORS headers
-        // for other sites yet, so a page on github.io lands here.
-        msg = "The browser couldn't reach the API from this site. Run it locally with serve.py, " +
-          "or graduate it into a ward-wise-frontend page (see the README).";
+        // fetch() throws TypeError when the request never completes: offline, blocked, or API down.
+        msg = "The browser couldn't reach the Ward Wise API. Check your connection and try again.";
       } else {
         msg = "The API returned an error: " + err.message;
       }

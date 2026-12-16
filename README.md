@@ -35,8 +35,8 @@ python serve.py
 ```
 
 Open <http://localhost:8765>. `serve.py` serves the folder and forwards `/api/*` to
-`penlight.wardwise.org`, passing your key header through. You need it because the API doesn't send
-CORS headers for other sites, so a browser won't let `localhost` call it directly.
+`penlight.wardwise.org`, passing your key header through. Use it instead of another local server:
+on `localhost`, `story.js` looks for the API at the same address as the page.
 
 ## Fork it
 
@@ -53,9 +53,8 @@ CORS headers for other sites, so a browser won't let `localhost` call it directl
 6. Turn on Pages: **Settings → Pages → Source: GitHub Actions**. `.github/workflows/pages.yml`
    publishes the repo on every push to `main`.
 
-**Known limit:** on `github.io` the live API call fails until the API allows cross-site requests,
-and the page falls back to the sample with an explanation. Locally through `serve.py`, and on
-`www.wardwise.org` after graduating, the call is same-origin and works.
+**Live data works on `github.io`.** The API accepts calls from any site, so a published page shows
+real numbers once the viewer enters a key. If a call fails, the page says why and shows the sample.
 
 ## Graduate it into wardwise.org
 
