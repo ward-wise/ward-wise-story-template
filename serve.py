@@ -2,9 +2,8 @@
 
     python serve.py            # http://localhost:8765
 
-The API doesn't send CORS headers for other sites, so a browser page on localhost can't call
-penlight.wardwise.org directly. This proxy makes the call same-origin, the way www.wardwise.org
-does in production. It forwards the viewer's X-API-Key header and nothing else; it stores no key
+story.js calls the API at the page's own address on localhost, the way it does on
+www.wardwise.org, and this proxy passes those calls on. It forwards the viewer's X-API-Key header and nothing else; it stores no key
 and adds none. Standard library only.
 """
 from __future__ import annotations
